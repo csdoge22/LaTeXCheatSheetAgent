@@ -1,0 +1,35 @@
+cheat_agent/                  # Python backend for cheat sheet generator
+├── pyproject.toml            # Poetry project config (dependencies, metadata)
+├── README.md                 # Project description, setup instructions
+├── config.py                 # Global configuration (page count, fonts, margins, etc.)
+├── main.py                   # Entry point; orchestrates the workflow loop
+│
+├── src/cheat_agent/          # Root Python package
+│   ├── __init__.py
+│   │
+│   ├── generator/            # Module responsible for AI content generation
+│   │   ├── __init__.py
+│   │   ├── ai_generator.py   # Functions to generate LaTeX content via LLM
+│   │   └── prompts.py        # Stores prompt templates / default prompts for the AI
+│   │
+│   ├── compiler/             # Module responsible for LaTeX compilation
+│   │   ├── __init__.py
+│   │   └── latex_compiler.py # Converts LaTeX → PDF, captures compilation errors
+│   │
+│   ├── validator/            # Module responsible for output quality checks
+│   │   ├── __init__.py
+│   │   └── pdf_validator.py  # Checks page count, whitespace, other layout metrics
+│   │
+│   ├── refiner/              # Module responsible for refining content
+│   │   ├── __init__.py
+│   │   └── refiner.py        # Rule-based or AI-assisted adjustments when PDF fails validation
+│   │
+│   └── utils/                # Helper functions shared across modules
+│       ├── __init__.py
+│       └── helpers.py        # File I/O, logging, metrics calculations, PDF manipulation
+│
+└── tests/                     # Unit tests for each module
+    ├── test_generator.py
+    ├── test_compiler.py
+    ├── test_validator.py
+    └── test_refiner.py

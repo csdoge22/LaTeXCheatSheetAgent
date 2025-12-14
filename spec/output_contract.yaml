@@ -1,0 +1,70 @@
+title: Cheat sheet output contract
+description: Minimal contract used by validator to check generated PDFs
+requirements:
+  - key: pages
+    description: Expected number of pages in the PDF
+    type: integer
+    required: false
+version: 1.0
+
+description: >
+  Contract for AI-generated LaTeX cheat sheets.
+  This document defines required inputs, outputs,
+  and validation criteria. All system components
+  must comply with this contract.
+
+inputs:
+  topic:
+    type: string
+    required: true
+    description: "Subject of the cheat sheet"
+
+  pages:
+    type: integer
+    required: true
+    constraints:
+      min: 1
+      max: 8
+
+  style:
+    type: enum
+    values: [dense, normal]
+    default: dense
+
+  format_rules:
+    one_definition_per_line: true
+    minimal_whitespace: true
+    multicolumn_layout: true
+
+outputs:
+  pdf:
+    type: file
+    description: "Final compiled PDF"
+
+  latex:
+    type: file
+    description: "Generated LaTeX source"
+
+  validation_report:
+    type: object
+    fields:
+      page_count:
+        type: enum
+        values: [pass, fail]
+
+      whitespace:
+        type: enum
+        values: [pass, fail]
+
+      density:
+        type: enum
+        values: [pass, fail]
+
+      formatting:
+        type: enum
+        values: [pass, fail]
+
+agent_constraints:
+  max_iterations: 5
+  must_converge: true
+  failure_mode: "return best attempt + report"
